@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="HKbgtX-uOlcniczOHU93vn0jxB3NbqD1IjWhZOCt2UA" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mk피플 - We Build Your Mobile Future</title>
+    <meta name="description" content="세련되고 트렌디한 모바일 앱 개발 에이전시 Mk피플. 성공적인 앱 비즈니스를 위한 최고의 파트너입니다.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 이메일 팝업 */
+        .email-popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(6px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        .email-popup-overlay.active {
+            display: flex;
+        }
+        .email-popup {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+            border-radius: 20px;
+            padding: 2rem 2rem 1.5rem;
+            min-width: 300px;
+            max-width: 360px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(0, 229, 255, 0.08);
+            animation: popupIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popupIn {
+            from { opacity: 0; transform: scale(0.85) translateY(20px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .email-popup h3 {
+            margin: 0 0 0.4rem;
+            font-size: 1.1rem;
+            color: #fff;
+            font-weight: 600;
+        }
+        .email-popup .email-addr {
+            font-size: 0.82rem;
+            color: rgba(0, 229, 255, 0.85);
+            margin-bottom: 1.4rem;
+            word-break: break-all;
+        }
+        .email-popup-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .email-option-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            color: #fff;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s, transform 0.15s;
+            width: 100%;
+            text-align: left;
+        }
+        .email-option-btn:hover {
+            background: rgba(0, 229, 255, 0.12);
+            border-color: rgba(0, 229, 255, 0.4);
+            transform: translateX(3px);
+        }
+        .email-option-btn .icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .email-option-btn.copy-btn.copied {
+            background: rgba(0, 229, 255, 0.15);
+            border-color: rgba(0, 229, 255, 0.6);
+            color: #00e5ff;
+        }
+        .popup-close-row {
+            margin-top: 1.2rem;
+            text-align: center;
+        }
+        .popup-close-btn {
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .popup-close-btn:hover { color: rgba(255,255,255,0.8); }
+    </style>
+</head>
+<body>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <!-- 이메일 선택 팝업 -->
+    <div class="email-popup-overlay" id="emailPopupOverlay">
+        <div class="email-popup">
+            <h3>이메일로 문의하기</h3>
+            <div class="email-addr">mkpeopleofficial@gmail.com</div>
+            <div class="email-popup-options">
+                <a class="email-option-btn"
+                   href="https://mail.google.com/mail/?view=cm&to=mkpeopleofficial@gmail.com"
+                   target="_blank" rel="noopener noreferrer" id="gmailBtn">
+                    <span class="icon">📧</span>
+                    <span>Gmail로 보내기</span>
+                </a>
+
+                <button class="email-option-btn copy-btn" id="copyEmailBtn" onclick="copyEmail()">
+                    <span class="icon">📋</span>
+                    <span id="copyBtnText">이메일 주소 복사</span>
+                </button>
+            </div>
+            <div class="popup-close-row">
+                <button class="popup-close-btn" onclick="closeEmailPopup()">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="image/P20260711_004032116_8FECA0ED-0F64-4124-A3D0-F690AA426A78.png" alt="Mk피플 로고">
+            </a>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container hero-content fade-up">
+            <h1>Hello,<br>Brave New World!</h1>
+            <p>우리들과 다른 방식으로 새로운 가치를 창출하는 것이 혁신이라면<br>맞습니다. 우리가 하고 있는 것이 바로 혁신입니다.</p>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="fade-up">Our Core Values</h2>
+            <div class="services-grid">
+                <div class="service-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="service-icon">🌟</div>
+                    <h3>Originality First</h3>
+                    <p>우리들이 다 만든 뻔한 서비스는 거부합니다. 오직 혁신된 브랜드만이 가질 수 있는 독창적이고 파괴적인 모바일 경험을 창조합니다.</p>
+                </div>
+                <div class="service-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="service-icon">✨</div>
+                    <h3>Delightful Experience</h3>
+                    <p>앱을 사용하는 모든 순간이 즐거워야 합니다. 첫 마음을 새로잡고 끊임없이 머물고 싶게 만드는 매력적인 프로덕트를 설계합니다.</p>
+                </div>
+                <div class="service-card fade-up" style="transition-delay: 0.3s;">
+                    <div class="service-icon">🚀</div>
+                    <h3>Fearless Challenges</h3>
+                    <p>성공적인 앱 뒤에는 수많은 실패가 가장 검증된 곳에서 탄생합니다. 우리의 시행착오를 두려워하지 않으면 더 발판 삼아 더 나은 결과를 만들어냅니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container">
+            <p style="margin-bottom: 0.5rem;">문의하기: <a href="#" id="emailTrigger" onclick="openEmailPopup(event)" style="color: #ffffff; text-decoration: none;">mkpeopleofficial@gmail.com</a></p>
+            <p style="margin-bottom: 0.75rem;">
+                <a href="legal.html?tab=terms" style="color: rgba(255,255,255,0.6); text-decoration: none; margin: 0 0.6rem; font-size: 0.85rem; transition: color 0.2s;"
+                   onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">서비스 이용약관</a>
+                <span style="color: rgba(255,255,255,0.25); font-size: 0.85rem;">|</span>
+                <a href="legal.html?tab=privacy" style="color: rgba(255,255,255,0.6); text-decoration: none; margin: 0 0.6rem; font-size: 0.85rem; transition: color 0.2s;"
+                   onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">개인정보 처리방침</a>
+            </p>
+            <p>&copy; 2026 Mk피플. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const overlay = document.getElementById('emailPopupOverlay');
+
+        function openEmailPopup(e) {
+            e.preventDefault();
+            overlay.classList.add('active');
+        }
+
+        function closeEmailPopup() {
+            overlay.classList.remove('active');
+            // 복사 버튼 초기화
+            document.getElementById('copyBtnText').textContent = '이메일 주소 복사';
+            document.getElementById('copyEmailBtn').classList.remove('copied');
+        }
+
+        // 팝업 내 링크 클릭 시 팝업 닫기
+        document.querySelectorAll('#gmailBtn').forEach(btn => {
+            btn.addEventListener('click', () => setTimeout(closeEmailPopup, 200));
+        });
+
+        // 오버레이 바깥 클릭 시 닫기
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) closeEmailPopup();
+        });
+
+        function copyEmail() {
+            navigator.clipboard.writeText('mkpeopleofficial@gmail.com').then(() => {
+                document.getElementById('copyBtnText').textContent = '복사됨 ✓';
+                document.getElementById('copyEmailBtn').classList.add('copied');
+                setTimeout(closeEmailPopup, 1000);
+            });
+        }
+    </script>
+</body>
+</html>
