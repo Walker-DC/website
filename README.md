@@ -76,3 +76,15 @@ git push origin main
 ```
 
 자세한 배포 안내는 [GIT_DEPLOY_GUIDE.md](GIT_DEPLOY_GUIDE.md)를 참고하세요.
+
+---
+
+## 🌌 공통 디자인 규칙 (모든 페이지 통일)
+
+- **배경**: 모든 페이지가 `js/scene.js`의 Three.js 은하수 배경(`<canvas id="webgl">`)을 사용합니다.
+- **상단 바**: 유리 질감의 둥근 알약형 바 + 흰색 로고. 스타일은 `css/space.css`에서 공통 관리합니다.
+- **새 페이지 추가 시**: `css/space.css` 링크, three.js `importmap`, `<canvas id="webgl">`, `js/scene.js`(module)를 `legal.html`과 동일하게 넣고, `<body>` 바로 아래에 `<script>window.__skipIntro = true;</script>`를 추가하세요.
+- **인트로 연출**: 첫 접속 시에만 재생됩니다. 로고 또는 `Back to Home`을 누르면 `index.html?skip=1` 링크로 인트로를 건너뛰고 바로 메인 화면(Hello, Brave New World!)이 표시됩니다.
+- **마우스오버 컬러**: 모든 호버·선택 상태는 별빛 골드 톤(`#ffd69a`, 배경 `rgba(255,214,154,0.14)`, 테두리 `rgba(255,214,154,0.45)`)으로 통일합니다. 변수는 `css/space.css`의 `--hover-star*`를 사용하세요. 청록/파랑 호버는 쓰지 않습니다.
+- **헤더·테두리**: 제목, 조항 헤더, 드롭다운 테두리는 `#fff → #ffe6bd → #c4d8ff` 별빛 그라데이션(7초 shimmer)을 씁니다.
+- **언어 드롭다운 목록**: Chrome 135+ 의 `appearance: base-select` 로 유리 질감 + 골드 호버를 적용합니다. 미지원 브라우저는 OS 기본 목록으로 표시됩니다.

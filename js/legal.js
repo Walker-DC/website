@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const initialSubTab = urlParams.get('tab') || 'terms'; // 'terms' or 'privacy'
     let currentLang = urlParams.get('lang') || FALLBACK_LANG;
+    let currentTab = initialSubTab;
 
     if (langSelect) {
         langSelect.value = currentLang;
@@ -131,6 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function switchSubTab(subTarget) {
+        currentTab = subTarget;
+
         // Update Sub Buttons
         subTabs.forEach(btn => {
             const targetType = btn.dataset.subtarget;
@@ -193,16 +196,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     }
 
-    function getActiveTab() {
-        let activeTab = 'terms';
-        subTabs.forEach(btn => {
-            if (btn.classList.contains('active')) {
-                activeTab = btn.dataset.subtarget;
-            }
-        });
-        return activeTab;
-    }
-
     // 4. Event Listeners
     subTabs.forEach(btn => {
         btn.addEventListener('click', (e) => {
@@ -219,11 +212,10 @@ document.addEventListener('DOMContentLoaded', () => {
         langSelect.addEventListener('change', (e) => {
             currentLang = e.target.value;
 
-            const activeTab = getActiveTab();
-            const newUrl = `${window.location.pathname}?tab=${activeTab}&lang=${currentLang}`;
+            const newUrl = `${window.location.pathname}?tab=${currentTab}&lang=${currentLang}`;
             window.history.pushState({ path: newUrl }, '', newUrl);
 
-            switchSubTab(activeTab);
+            switchSubTab(currentTab);
         });
     }
 

@@ -1,0 +1,89 @@
+/* ===== 공통 우주 테마: 모든 페이지의 배경 · 상단 바 · 푸터 · 이메일 팝업 =====
+   scene.js 가 WebGL 을 켜면 body.webgl-on 이 붙고 아래 규칙이 적용된다. */
+#webgl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; }
+body.webgl-on .bg-blob { display: none; }
+body.webgl-on footer { background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); }
+
+/* 공통 유리 카드 토큰 */
+body.webgl-on {
+    --glass-bg: rgba(10, 14, 32, 0.42);
+    --glass-blur: blur(18px) saturate(140%);
+    --glass-line: rgba(190, 210, 255, 0.16);
+    --glass-shadow: 0 8px 40px rgba(0, 0, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+/* 상단 바 */
+nav { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+body.webgl-on nav {
+    top: 14px; left: 50%; transform: translateX(-50%);
+    width: min(1100px, calc(100% - 2rem)); padding: 0.45rem 0; border-radius: 999px;
+    background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow);
+}
+body.webgl-on .nav-container { padding: 0 1.6rem; }
+body.webgl-on .logo img { filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(180, 205, 255, 0.35)); }
+body.webgl-on .nav-links a { color: #dbe4fa; letter-spacing: 0.04em; }
+body.webgl-on .nav-links a:hover { color: #ffd69a; text-shadow: 0 0 14px rgba(255, 214, 154, 0.6); }
+
+/* 이메일 팝업 */
+.email-popup-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(6px);
+    z-index: 9999; align-items: center; justify-content: center;
+}
+.email-popup-overlay.active { display: flex; }
+.email-popup {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 1px solid rgba(0, 229, 255, 0.25); border-radius: 20px; padding: 2rem 2rem 1.5rem;
+    min-width: 300px; max-width: 360px; width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(0, 229, 255, 0.08);
+    animation: popupIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes popupIn { from { opacity: 0; transform: scale(0.85) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.email-popup h3 { margin: 0 0 0.4rem; font-size: 1.1rem; color: #fff; font-weight: 600; }
+.email-popup .email-addr { font-size: 0.82rem; color: rgba(0, 229, 255, 0.85); margin-bottom: 1.4rem; word-break: break-all; }
+.email-popup-options { display: flex; flex-direction: column; gap: 0.6rem; }
+.email-option-btn {
+    display: flex; align-items: center; gap: 0.75rem; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 0.75rem 1rem; color: #fff;
+    font-size: 0.9rem; cursor: pointer; text-decoration: none; width: 100%; text-align: left;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.email-option-btn:hover { background: rgba(0, 229, 255, 0.12); border-color: rgba(0, 229, 255, 0.4); transform: translateX(3px); }
+.email-option-btn .icon { font-size: 1.2rem; flex-shrink: 0; }
+.email-option-btn.copy-btn.copied { background: rgba(0, 229, 255, 0.15); border-color: rgba(0, 229, 255, 0.6); color: #00e5ff; }
+.popup-close-row { margin-top: 1.2rem; text-align: center; }
+.popup-close-btn { background: none; border: none; color: rgba(255,255,255,0.4); font-size: 0.82rem; cursor: pointer; transition: color 0.2s; }
+.popup-close-btn:hover { color: rgba(255,255,255,0.8); }
+body.webgl-on .email-popup {
+    background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-line); box-shadow: var(--glass-shadow), 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+body.webgl-on .email-popup h3 { color: #fff3dc; }
+body.webgl-on .email-popup .email-addr { color: #ffd69a; }
+body.webgl-on .email-option-btn { background: rgba(255, 255, 255, 0.05); border-color: var(--glass-line); }
+body.webgl-on .email-option-btn:hover { background: rgba(255, 214, 154, 0.1); border-color: rgba(255, 214, 154, 0.45); }
+
+/* 로고/홈 이동 시 인트로 생략 */
+html.skip-intro #intro, html.skip-intro #introFlash { display: none; }
+
+/* ===== 마우스오버 컬러 규칙: 모든 호버/선택 상태는 따뜻한 별빛 톤(#ffd69a 계열)으로 통일 ===== */
+:root { --hover-star: #ffd69a; --hover-star-bg: rgba(255, 214, 154, 0.14); --hover-star-line: rgba(255, 214, 154, 0.45); }
+footer a:hover { color: var(--hover-star) !important; text-shadow: 0 0 14px rgba(255, 214, 154, 0.5); }
+.popup-close-btn:hover { color: var(--hover-star); }
+body.webgl-on .email-option-btn.copy-btn.copied { background: var(--hover-star-bg); border-color: var(--hover-star-line); color: var(--hover-star); }
+body.webgl-on .sub-tab-btn:hover, body.webgl-on .sub-tab-btn.active { color: var(--hover-star); }
+::selection { background: rgba(255, 214, 154, 0.3); color: #fff; }
+
+/* 언어 드롭다운 목록 (커스터마이징 가능한 select 지원 브라우저: Chrome 135+) */
+@supports (appearance: base-select) {
+  .lang-select, .lang-select::picker(select) { appearance: base-select; }
+  .lang-select::picker-icon { display: none; }
+  .lang-select::picker(select) {
+    margin-top: 8px; padding: 6px; border-radius: 18px; border: 1px solid var(--glass-line, rgba(190,210,255,.16));
+    background: rgba(10, 14, 32, 0.92); backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 12px 40px rgba(0, 0, 20, 0.6);
+  }
+  .lang-select option { padding: 0.55rem 1rem; border-radius: 12px; background: transparent; color: #dbe4fa; transition: background .2s, color .2s; }
+  .lang-select option:hover, .lang-select option:focus-visible { background: var(--hover-star-bg); color: var(--hover-star); }
+  .lang-select option:checked { color: #fff3dc; background: rgba(196, 216, 255, 0.12); }
+  .lang-select option::checkmark { display: none; }
+}

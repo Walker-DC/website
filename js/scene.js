@@ -223,9 +223,10 @@ if (renderer) {
   const flashEl = document.getElementById('introFlash');
   const easeOut = (x) => 1 - Math.pow(1 - x, 4);
   const clamp01 = (x) => Math.min(Math.max(x, 0), 1);
-  let introT = reduceMotion ? 99 : 0;
-  let stage = reduceMotion ? 3 : 0;   // 0 typing, 1 burst, 2 hero in, 3 finished
-  if (reduceMotion) {
+  const skipIntro = reduceMotion || window.__skipIntro || !introEl;
+  let introT = skipIntro ? 99 : 0;
+  let stage = skipIntro ? 3 : 0;   // 0 typing, 1 burst, 2 hero in, 3 finished
+  if (skipIntro) {
     document.body.classList.remove('intro-hold');
     introEl && introEl.classList.add('done');
   }
