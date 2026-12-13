@@ -30,6 +30,20 @@
             filter: drop-shadow(0 2px 24px rgba(0, 0, 10, 0.75));
         }
         body.webgl-on .hero p { color: #d3dcf0; text-shadow: 0 1px 14px rgba(0, 0, 10, 0.9), 0 0 4px rgba(0, 0, 10, 0.8); }
+        /* 히어로 타이포 크기/배치: 영문 타이틀은 한 단계 줄이고, 핵심 문구는 키워서 균형 */
+        .hero { padding-bottom: 4rem; }
+        .hero-content { max-width: 960px; }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 4.2rem);
+            line-height: 1.12; letter-spacing: -0.01em;
+            margin-bottom: 1.8rem;
+        }
+        .hero p {
+            font-size: clamp(1.15rem, 2.1vw, 1.7rem);
+            line-height: 1.7; font-weight: 300; letter-spacing: 0.02em;
+            margin-bottom: 0; white-space: nowrap;
+        }
+        @media (max-width: 600px) { .hero p { white-space: normal; word-break: keep-all; } }
         /* ===== 상시 애니메이션 ===== */
         body.webgl-on .hero h1 {
             background: linear-gradient(90deg, #fff 0%, #ffe6bd 25%, #c4d8ff 50%, #ffe6bd 75%, #fff 100%);
@@ -158,7 +172,7 @@
     <section class="hero" id="home">
         <div class="container hero-content fade-up">
             <h1>Hello,<br>Brave New World!</h1>
-            <p>우리들과 다른 방식으로 새로운 가치를 창출하는 것이 혁신이라면<br>맞습니다. 우리가 하고 있는 것이 바로 혁신입니다.</p>
+            <p>AI로 꿈을 만드는 곳, MK people입니다.</p>
         </div>
         <div class="scroll-hint"><i></i><span>SCROLL</span></div>
     </section>
